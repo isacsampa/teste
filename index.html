@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dois Anos de Nós — Nosso Aniversário</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS with CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+                        cursive: ['"Great Vibes"', 'cursive']
+                    },
+                    colors: {
+                        burgundy: {
+                            light: '#800020',
+                            DEFAULT: '#570013',
+                            dark: '#3a000c'
+                        },
+                        roseGold: '#d4a373',
+                        cozyPink: '#fff5f5',
+                        roseBlush: '#fae1dd'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Keyframes and Classes for Fine Polish */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Beautiful Paper Style Background Texture */
+        .paper-bg {
+            background-color: #fdfaf6;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+
+        /* Warm Tinted Soft Shadows */
+        .tinted-shadow-sm {
+            box-shadow: 0 2px 12px rgba(87, 0, 19, 0.03);
+        }
+        .tinted-shadow-md {
+            box-shadow: 0 8px 24px rgba(87, 0, 19, 0.05);
+        }
+        .tinted-shadow-lg {
+            box-shadow: 0 16px 48px rgba(87, 0, 19, 0.09);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4a373;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #570013;
+        }
+
+        /* Floating Hearts Animations */
+        @keyframes heartFly {
+            0% {
+                transform: translate(-50%, -50%) scale(0.6) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.3) translateY(-140px) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+        .heart-fly-node {
+            animation: heartFly 1.2s forwards ease-out;
+        }
+
+        /* Seek Range Input Styling */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #570013;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body class="bg-[#FFF9F9] text-gray-800 antialiased selection:bg-roseBlush selection:text-burgundy pb-36">
+
+    <!-- Ambient Floating Background Elements (Hidden on mobile) -->
+    <div class="fixed top-24 left-6 text-roseBlush/20 pointer-events-none hover:scale-110 transition-transform hidden xl:block select-none">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="currentColor" class="text-burgundy-light/10 animate-pulse-slow"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+    <div class="fixed bottom-40 left-10 text-roseBlush/20 pointer-events-none hover:scale-110 transition-transform hidden xl:block select-none">
+         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" class="text-burgundy-light/10 floating"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+    <div class="fixed top-48 right-12 text-roseBlush/20 pointer-events-none hover:scale-110 transition-transform hidden xl:block select-none">
+         <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="currentColor" class="text-burgundy-light/10 animate-pulse-slow"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 bg-[#FFF9F9]/80 backdrop-blur-md z-40 border-b border-roseBlush/30">
+        <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="font-serif text-xl sm:text-2xl font-bold text-burgundy tracking-tight group-hover:opacity-80 transition-opacity">
+                    Dois Anos de Nós
+                </span>
+                <i data-lucide="heart" class="w-4.5 h-4.5 text-burgundy fill-burgundy animate-pulse"></i>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="flex items-center gap-5 sm:gap-6">
+                <nav class="hidden md:flex items-center gap-6 text-xs font-semibold tracking-widest text-gray-500 uppercase">
+                    <a href="#countdown-sec" class="hover:text-burgundy transition-colors">Contador</a>
+                    <a href="#timeline-sec" class="hover:text-burgundy transition-colors">Linha do Tempo</a>
+                    <a href="#gallery-sec" class="hover:text-burgundy transition-colors">Álbum</a>
+                    <a href="#letter-sec" class="hover:text-burgundy transition-colors">Carta</a>
+                    <a href="#guestbook-sec" class="hover:text-burgundy transition-colors">Mural</a>
+                </nav>
+
+                <button 
+                    onclick="openConfigModal()"
+                    class="py-2 px-4 bg-cozyPink text-burgundy border border-roseBlush text-xs font-bold uppercase tracking-wider rounded-full hover:bg-roseBlush hover:scale-103 active:scale-97 transition-all duration-300 flex items-center gap-1.5 shadow-sm"
+                >
+                    <i data-lucide="settings" class="w-4 h-4 animate-spin" style="animation-duration: 10s"></i>
+                    <span>Personalizar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-5 sm:px-6 mt-8 sm:mt-16 space-y-20 sm:space-y-32">
+
+        <!-- Hero Section -->
+        <section id="countdown-sec" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            
+            <!-- Left Info Block -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-4 sm:gap-6 order-2 lg:order-1 text-left">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-burgundy/10 text-burgundy rounded-full text-xs font-semibold uppercase tracking-widest">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-burgundy"></i>
+                    <span id="label-start-date">Contando o nosso amor</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-burgundy tracking-tight leading-none mt-2">
+                    Dois Anos de Nós
+                </h1>
+
+                <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-lg">
+                    Cada riso dividido, cada abraço demorado e cada pedaço de felicidade que construímos nesses dois anos. O amor está nos pequenos detalhes, e com você tudo fica mais bonito.
+                </p>
+
+                <!-- LIVE COUNTDOWN TIMER -->
+                <div class="w-full pt-2">
+                    <div class="flex items-center gap-2 mb-4 text-burgundy-light font-medium tracking-wide">
+                        <i data-lucide="heart" class="w-4 h-4 fill-burgundy text-burgundy animate-pulse"></i>
+                        <span class="text-[11px] font-bold tracking-widest uppercase text-gray-500">Tempo de Carinho Acumulado</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 w-full">
+                        <div class="bg-cozyPink/60 backdrop-blur-xs tinted-shadow-md rounded-2xl p-3 border border-roseBlush/40 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg group">
+                            <span id="cnt-years" class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">00</span>
+                            <span id="lbl-years" class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-widest mt-1">Anos</span>
+                        </div>
+                        <div class="bg-cozyPink/60 backdrop-blur-xs tinted-shadow-md rounded-2xl p-3 border border-roseBlush/40 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg group">
+                            <span id="cnt-months" class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">00</span>
+                            <span id="lbl-months" class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-widest mt-1">Meses</span>
+                        </div>
+                        <div class="bg-cozyPink/60 backdrop-blur-xs tinted-shadow-md rounded-2xl p-3 border border-roseBlush/40 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg group">
+                            <span id="cnt-days" class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">00</span>
+                            <span id="lbl-days" class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-widest mt-1">Dias</span>
+                        </div>
+                        <div class="bg-cozyPink/60 backdrop-blur-xs tinted-shadow-md rounded-2xl p-3 border border-roseBlush/40 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg group">
+                            <span id="cnt-hours" class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">00</span>
+                            <span id="lbl-hours" class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-widest mt-1">Horas</span>
+                        </div>
+                        <div class="bg-cozyPink/60 backdrop-blur-xs tinted-shadow-md rounded-2xl p-3 border border-roseBlush/40 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg group">
+                            <span id="cnt-minutes" class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">00</span>
+                            <span id="lbl-minutes" class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-widest mt-1">Minutos</span>
+                        </div>
+                        <div class="bg-cozyPink/60 backdrop-blur-xs tinted-shadow-md rounded-2xl p-3 border border-roseBlush/40 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg group">
+                            <span id="cnt-seconds" class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">00</span>
+                            <span id="lbl-seconds" class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-widest mt-1">Segundos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Majestic Cover Image -->
+            <div class="lg:col-span-6 order-1 lg:order-2 w-full relative">
+                <div class="absolute -inset-2 bg-gradient-to-r from-roseBlush/20 to-burgundy/5 rounded-[32px] blur-2xl -z-10 animate-pulse-slow"></div>
+                <div class="bg-cream/90 p-3 rounded-[28px] border border-roseBlush/30 tinted-shadow-lg group transition-all duration-500 hover:scale-[1.01]">
+                    <img 
+                        src="assets/gallery/11.jpeg" 
+                        alt="Foto do Casal" 
+                        class="w-full h-[320px] sm:h-[440px] lg:h-[480px] object-cover rounded-2xl transition-transform duration-700 group-hover:scale-[1.01]"
+                    >
+                    <div id="couple-info-label" class="text-center text-xs text-roseGold font-bold uppercase tracking-widest mt-3.5">
+                        Você &amp; Meu Amor — Juntos e Felizes
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Journey Timeline -->
+        <section id="timeline-sec" class="scroll-mt-16 space-y-12">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="text-xs font-semibold text-roseGold tracking-widest uppercase">Nossos Principais Marcos</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">Nossa Jornada</h2>
+                <div class="h-[2px] w-12 bg-roseBlush mx-auto rounded-full"></div>
+                <p class="text-sm text-gray-500">
+                    O caminho que percorremos juntos até aqui, celebrando cada conquista em nossa história.
+                </p>
+            </div>
+
+            <!-- Vertical Timeline Structure -->
+            <div class="relative py-8 max-w-4xl mx-auto font-sans">
+                <!-- Center vertical guideline line -->
+                <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-roseBlush/50 -translate-x-1/2 z-0"></div>
+
+                <div class="space-y-12 md:space-y-16 relative">
+                    <!-- Milestone Event 1 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between z-10 group">
+                        <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-11 h-11 bg-[#FFF9F9] border-2 border-roseBlush rounded-full flex items-center justify-center shadow-sm group-hover:border-burgundy group-hover:scale-105 transition-all duration-300 z-10">
+                            <i data-lucide="coffee" class="w-4 h-4 text-burgundy"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] pl-16 md:pl-0 md:text-right md:pr-10">
+                            <span class="inline-block px-3 py-0.5 bg-burgundy/10 text-burgundy rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">26 Abril 2017</span>
+                            <h3 class="text-xl font-serif font-bold text-burgundy">O Dia em que nos Conhecemos</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-1">Uma apresentação de teatro da escola onde nossas vidas se cruzaram e demos nosso primeiro beijo e nosso Amor começou a florecer um pelo o outro.</p>
+                            <span class="block text-[10px] text-roseGold font-bold uppercase tracking-widest mt-2">O O primeiro olhar </span>
+                        </div>
+                        <div class="hidden md:block w-[45%]"></div>
+                    </div>
+
+                    <!-- Milestone Event 2 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between z-10 group">
+                        <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-11 h-11 bg-[#FFF9F9] border-2 border-roseBlush rounded-full flex items-center justify-center shadow-sm group-hover:border-burgundy group-hover:scale-105 transition-all duration-300 z-10">
+                            <i data-lucide="plane" class="w-4 h-4 text-burgundy"></i>
+                        </div>
+                        <div class="hidden md:block w-[45%]"></div>
+                        <div class="w-full md:w-[45%] pl-16 md:pl-0 md:pl-10 text-left">
+                            <span class="inline-block px-3 py-0.5 bg-burgundy/10 text-burgundy rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">28 outubro 2023</span>
+                            <h3 class="text-xl font-serif font-bold text-burgundy">O pós Liteart</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-1">Fomos no Rio Poty pra comer quando eu te dei aquele chocolate que você odiou kkkkk, mas no final deu certo nosso segundo beijo. E nós nervosos não sabendo o que fazer.</p>
+                            <span class="block text-[10px] text-roseGold font-bold uppercase tracking-widest mt-2">Liteart</span>
+                        </div>
+                    </div>
+
+                    <!-- Milestone Event 3 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between z-10 group">
+                        <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-11 h-11 bg-[#FFF9F9] border-2 border-roseBlush rounded-full flex items-center justify-center shadow-sm group-hover:border-burgundy group-hover:scale-105 transition-all duration-300 z-10">
+                            <i data-lucide="heart" class="w-4 h-4 text-burgundy"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] pl-16 md:pl-0 md:text-right md:pr-10">
+                            <span class="inline-block px-3 py-0.5 bg-burgundy/10 text-burgundy rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">27 maio 2024</span>
+                            <h3 class="text-xl font-serif font-bold text-burgundy">O Pedido de Namoro</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-1">Flores, corações acelerados e um sim silencioso nos olhos antes mesmo da boca pronunciar. O início oficial do nosso eterno felizes para sempre. No rio poty perto do cinema . </p>
+                            <span class="block text-[10px] text-roseGold font-bold uppercase tracking-widest mt-2">O Sim Oficial</span>
+                        </div>
+                        <div class="hidden md:block w-[45%]"></div>
+                    </div>
+
+                    <!-- Milestone Event 4 -->
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between z-10 group">
+                        <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-11 h-11 bg-[#FFF9F9] border-2 border-roseBlush rounded-full flex items-center justify-center shadow-sm group-hover:border-burgundy group-hover:scale-105 transition-all duration-300 z-10">
+                            <i data-lucide="calendar" class="w-4 h-4 text-burgundy"></i>
+                        </div>
+                        <div class="hidden md:block w-[45%]"></div>
+                        <div class="w-full md:w-[45%] pl-16 md:pl-0 md:pl-10 text-left">
+                            <span class="inline-block px-3 py-0.5 bg-burgundy/10 text-burgundy rounded-full text-[10px] font-bold uppercase tracking-wider mb-2">HOJE EM DIA</span>
+                            <h3 class="text-xl font-serif font-bold text-burgundy">O Conforto da Rotina</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-1">Quando nossas rotinas ficaram loucas mesmo assim a gente esta junto e faz dar certo e cada vez nosso amor aumenta mais e mais, que cada vez isso possa acontecer em nossos corações.</p>
+                            <span class="block text-[10px] text-roseGold font-bold uppercase tracking-widest mt-2">Eternamente Nós</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Grid Section -->
+        <section id="gallery-sec" class="scroll-mt-16 space-y-12 bg-white/40 border border-roseBlush/20 rounded-3xl p-6 sm:p-10 tinted-shadow-md">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="text-xs font-semibold text-roseGold tracking-widest uppercase">Olhares e Retratos Favoritos</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">Nosso Álbum de Memórias</h2>
+                <div class="h-[2px] w-12 bg-roseBlush mx-auto rounded-full"></div>
+                <p class="text-sm text-gray-500">
+                    Clique nas fotografias abaixo para expandi-las e relembrar o calor de cada beijo e carinho.
+                </p>
+            </div>
+
+            <!-- CSS Gallery Grid (rendered dynamically) -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+        </section>
+
+        <!-- Elegant Romantic Letter -->
+        <section id="letter-sec" class="scroll-mt-20">
+            <div 
+                onclick="spawnLetterHearts(event)"
+                class="paper-bg rounded-3xl p-8 sm:p-12 md:p-16 tinted-shadow-lg border border-roseBlush/40 relative overflow-hidden cursor-pointer select-none group"
+            >
+                <!-- Large background absolute quotes character -->
+                <div class="absolute top-4 left-4 text-roseBlush/20 pointer-events-none text-9xl font-serif">“</div>
+
+                <div class="relative z-10 max-w-2xl mx-auto text-center space-y-6 sm:space-y-8">
+                    <div class="flex flex-col items-center">
+                        <i data-lucide="heart" class="w-8 h-8 text-burgundy fill-burgundy animate-pulse-slow mb-3"></i>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">Nossa Carta de Amor</h2>
+                        <span id="letter-heading-names" class="text-xs text-roseGold font-semibold tracking-widest uppercase mt-1">Você &amp; Meu Amor</span>
+                        <div class="h-[1px] w-12 bg-roseBlush mt-4"></div>
+                    </div>
+
+                    <!-- Clean quote prose block -->
+                    <div id="letter-content-body" class="font-serif text-base sm:text-lg text-gray-700 leading-relaxed text-justify space-y-5 indent-4">
+                        <p>Dizem que o tempo voa quando estamos nos divertindo, mas com você, o tempo parece pausar o suficiente para eu memorizar o seu belo sorriso.</p>
+                        <p>Obrigado por dois anos incríveis de paciência, risadas espontâneas e apoio incondicional. Você é minha paz no meio do caos, meu olá favorito e minha despedida mais difícil. Um brinde a todas as memórias doces que já construímos lado a lado, e às infinitas que ainda nos aguardam nesta linda história de amor.</p>
+                    </div>
+
+                    <!-- Foot signature -->
+                    <div class="pt-8 text-center">
+                        <div id="letter-sig" class="font-cursive text-4xl sm:text-5xl text-burgundy leading-none">Para Todo Sempre Seu.</div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-2">Com amor, eternamente</p>
+                    </div>
+                </div>
+
+                <!-- Visual prompt tag overlay -->
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[9px] text-gray-400 opacity-0 group-hover:opacity-75 transition-opacity pointer-events-none tracking-widest uppercase">
+                    Clique na carta para espalhar corações ❤️
+                </div>
+            </div>
+        </section>
+
+        <!-- Message/Notes Interactive Wall (Guestbook) -->
+        <section id="guestbook-sec" class="scroll-mt-16 space-y-12 pb-12">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="text-xs font-semibold text-roseGold tracking-widest uppercase">Mural de Notas e Carinhos</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-burgundy tracking-tight">Nosso Mural de Carinho</h2>
+                <div class="h-[2px] w-12 bg-roseBlush mx-auto rounded-full"></div>
+                <p class="text-sm text-gray-500">
+                    Escreva bilhetinhos, lembretes de momentos bobos ou piadas internas que só nós dois entendemos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start max-w-4xl mx-auto font-sans">
+                <!-- Message wall creation form -->
+                <div class="md:col-span-5 bg-white p-6 rounded-2xl border border-roseBlush/50 tinted-shadow-md">
+                    <h3 class="font-serif font-bold text-lg text-burgundy mb-4 text-left flex items-center gap-1.5 border-b border-roseBlush/20 pb-2">
+                        <i data-lucide="message-square" class="w-4.5 h-4.5 text-roseGold"></i>
+                        Deixar um Bilhete
+                    </h3>
+                    
+                    <form id="note-form" onsubmit="addWallNote(event)" class="space-y-4 text-left">
+                        <div class="flex flex-col gap-1">
+                          <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest font-sans">Seu Nome / Apelido</label>
+                          <input 
+                            type="text"
+                            id="wall-author-input"
+                            placeholder="Apelido fofo"
+                            class="bg-[#FFF9F9] border border-roseBlush rounded-xl px-3 py-2 text-sm text-burgundy font-medium focus:ring-1 focus:ring-burgundy outline-none transition-all"
+                            required
+                          >
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                          <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest font-sans">Sua Mensagem</label>
+                          <textarea 
+                            id="wall-text-input"
+                            placeholder="Escreva algo fofo ou engraçado..."
+                            rows="3"
+                            class="bg-[#FFF9F9] border border-roseBlush rounded-xl px-3 py-2 text-sm text-burgundy font-medium focus:ring-1 focus:ring-burgundy outline-none resize-none transition-all"
+                            maxLength="180"
+                            required
+                          ></textarea>
+                        </div>
+
+                        <button
+                          type="submit"
+                          class="w-full py-2.5 bg-burgundy hover:bg-burgundy-light text-cream text-xs font-bold uppercase tracking-widest rounded-xl hover:scale-102 active:scale-98 text-white transition-all duration-300 shadow-sm flex items-center justify-center gap-2"
+                        >
+                          <i data-lucide="plus" class="w-4 h-4"></i>
+                          Fixar no Mural
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Display Notes Grid -->
+                <div class="md:col-span-7">
+                    <div id="wall-empty-prompt" class="hidden bg-cozyPink/30 border border-dashed border-roseBlush rounded-2xl p-8 text-center text-gray-400 font-serif italic text-sm">
+                        Mural limpo... Deixe a sua primeira declaração! 💕
+                    </div>
+
+                    <div id="wall-notes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Instantiated Dynamically via Vanilla JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Page Footer -->
+    <footer class="mt-16 border-t border-roseBlush/30 py-12 text-center text-gray-400 text-xs font-semibold uppercase tracking-widest space-y-3 bg-white/45">
+        <div class="font-serif text-lg text-burgundy tracking-tight font-bold normal-case text-center">
+            Dois Anos de Nós
+        </div>
+        <div>
+            Feito com todo carinho e amor do mundo © <span id="footer-year">2026</span>
+        </div>
+        <p class="text-[10px] text-zinc-300 tracking-wider">
+            Para todo o sempre, no nosso cantinho infinito.
+        </p>
+    </footer>
+
+    <!-- LIGHTBOX PHOTO VIEWER MODAL -->
+    <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 bg-burgundy-dark/95 backdrop-blur-md z-50 flex flex-col items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white p-2 hover:bg-white/10 rounded-full transition-all" aria-label="Fechar Painel">
+            <i data-lucide="x" class="w-7 h-7"></i>
+        </button>
+
+        <button onclick="navigateLightbox(-1, event)" class="absolute left-4 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all -translate-y-1/2 top-1/2" aria-label="Anterior">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <button onclick="navigateLightbox(1, event)" class="absolute right-4 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-all -translate-y-1/2 top-1/2" aria-label="Próximo">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <div onclick="event.stopPropagation()" class="max-w-4xl max-h-[85vh] flex flex-col items-center justify-center animate-fade-in-up">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black max-h-[66vh]">
+                <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[66vh] object-contain">
+            </div>
+            
+            <div class="text-center mt-4 text-white max-w-2xl px-4">
+                <span id="lightbox-tag" class="text-xs font-semibold uppercase tracking-widest text-roseBlush/80"></span>
+                <h3 id="lightbox-title" class="font-serif text-xl sm:text-2xl font-bold mt-1 text-white"></h3>
+                <p id="lightbox-desc" class="text-sm text-roseBlush/90 mt-2 font-serif italic"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIGURATION PANEL MODAL (Persists in localStorage) -->
+    <div id="config-modal" class="hidden fixed inset-0 bg-burgundy-dark/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl tinted-shadow-lg max-w-lg w-full overflow-hidden border border-roseBlush/50 flex flex-col max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div class="bg-cozyPink p-6 border-b border-roseBlush/35 flex items-center justify-between text-left">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="settings" class="w-5 h-5 text-burgundy animate-spin" style="animation-duration: 10s"></i>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-burgundy">Personalizar Nosso Cantinho</h3>
+                        <p class="text-[11px] text-gray-500">Alterações seguras e salvas localmente no seu dispositivo</p>
+                    </div>
+                </div>
+                <button onclick="closeConfigModal()" class="text-gray-400 hover:text-burgundy p-2 hover:bg-roseBlush/30 rounded-full transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content (Forms) -->
+            <form onsubmit="saveNewSettings(event)" class="p-6 overflow-y-auto space-y-5 text-left border-b border-roseBlush/20">
+                
+                <!-- Couple Names -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Seu Nome / Apelido</label>
+                        <input id="cfg-partnerA" type="text" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy" required>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Nome do Amor</label>
+                        <input id="cfg-partnerB" type="text" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy" required>
+                    </div>
+                </div>
+
+                <!-- Custom Start Date for relationship countdown -->
+                <div class="flex flex-col gap-1">
+                    <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Data de Início do Relacionamento</label>
+                    <input id="cfg-startDate" type="date" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy" required>
+                    <p class="text-[10px] text-gray-400">O contador de tempo corrido será calculado automaticamente a partir deste dia.</p>
+                </div>
+
+                <!-- Music Setup Section -->
+                <div class="border-t border-roseBlush/20 pt-4 space-y-3">
+                    <h4 class="text-xs font-bold text-burgundy uppercase tracking-wider flex items-center gap-1">
+                        <i data-lucide="music-4" class="w-4 h-4 text-roseGold"></i>
+                        Nossa Trilha Sonora
+                    </h4>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Título da Canção</label>
+                            <input id="cfg-songTitle" type="text" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy" required>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Artista / Cantor</label>
+                            <input id="cfg-songArtist" type="text" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy" required>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest text-[#570013]">Link Direto MP3 da Música (URL)</label>
+                        <input id="cfg-songUrl" type="url" placeholder="https://drive.google.com/file/d/12iVi3wL_rXZM_qvuRC9TgeESBdJsRDjo/view?usp=drive_link" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy" required>
+                        <p class="text-[10px] text-gray-400 leading-normal">
+                            Insira um endereço web de áudio mp3 público para poder reproduzi-lo de fundo. Você pode extrair links de testes ou servidores do drive/dropbox! (Link padrão ativo por padrão se vazio)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Love letter editor -->
+                <div class="border-t border-roseBlush/20 pt-4 space-y-3">
+                    <h4 class="text-xs font-bold text-burgundy uppercase tracking-wider">A Carta de Amor</h4>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Conteúdo da Carta (Use quebras de linha normais)</label>
+                        <textarea id="cfg-letter" rows="4" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy resize-none" required></textarea>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Assinatura Final</label>
+                        <input id="cfg-signature" type="text" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy" required>
+                    </div>
+                </div>
+
+                <!-- Footer buttons inside Form -->
+                <!-- Gallery JSON editor -->
+                <div class="border-t border-roseBlush/20 pt-4 space-y-2">
+                    <h4 class="text-xs font-bold text-burgundy uppercase tracking-wider">Fotos da Galeria (JSON)</h4>
+                    <p class="text-[10px] text-gray-400">Cole um array JSON com objetos { url, title, desc, tag } para atualizar a galeria.</p>
+                    <textarea id="cfg-photos" rows="6" class="w-full bg-cozyPink/30 border border-roseBlush px-3 py-2 rounded-xl text-sm font-medium text-burgundy outline-none focus:ring-1 focus:ring-burgundy resize-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between gap-3 border-t border-roseBlush/20 pt-4">
+                    <button type="button" onclick="resetDefaultSettings()" class="px-4 py-2 text-xs font-bold uppercase tracking-wide text-gray-400 hover:text-gray-600 bg-gray-50 border border-gray-200 rounded-xl transition-all">
+                        Restaurar Padrão
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-burgundy hover:bg-burgundy-light text-white rounded-xl transition-all shadow-md shadow-burgundy/10 flex items-center gap-1">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                        Gravar
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- PERSISTENT FLOATING STICKY MUSIC PLAYER FOOTER -->
+    <div id="sticky-player" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] sm:w-[410px] bg-white/95 backdrop-blur-md rounded-2xl tinted-shadow-lg border border-roseBlush/65 p-4 z-40 flex flex-col gap-3 transition-transform duration-300 hover:shadow-xl hover:-translate-y-0.5">
+        
+        <!-- Audio Node -->
+        <audio id="audio-core" src="" preload="metadata"></audio>
+
+        <!-- Song Metadata Row -->
+        <div class="flex items-center gap-3 text-left">
+            <!-- CD Rotating Disk -->
+            <div onclick="toggleAudio()" class="relative flex-shrink-0 w-12 h-12 rounded-full overflow-hidden bg-burgundy flex items-center justify-center cursor-pointer tinted-shadow-sm group">
+                <div id="player-disc" class="w-full h-full flex items-center justify-center text-roseBlush">
+                    <i data-lucide="disc" class="w-7 h-7 stroke-[1.5]"></i>
+                </div>
+                <i data-lucide="heart" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 text-white fill-white pointer-events-none"></i>
+            </div>
+
+            <!-- Title & Artist -->
+            <div class="flex-grow min-w-0">
+                <p class="text-[10px] text-roseGold font-bold uppercase tracking-widest">Nossa Canção</p>
+                <p id="player-track" class="font-serif font-bold text-sm text-burgundy truncate">Carregando Trilha...</p>
+                <p id="player-artist" class="text-xs text-gray-500 truncate">--</p>
+            </div>
+
+            <!-- Main Play Control Toggle -->
+            <button id="player-play-btn" onclick="toggleAudio()" class="flex-shrink-0 w-10 h-10 rounded-full bg-burgundy text-white hover:bg-burgundy-light flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-sm shadow-burgundy/15">
+                <i id="play-icon-node" data-lucide="play" class="w-4 h-4 fill-white translate-x-0.5"></i>
+            </button>
+        </div>
+
+        <!-- Slider Track Progression -->
+        <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[9px] text-gray-400 font-bold tracking-wider">
+                <span id="player-time-current">00:00</span>
+                <span id="player-time-total">00:00</span>
+            </div>
+            <input 
+                id="player-seek" 
+                type="range" 
+                min="0" 
+                max="100" 
+                value="0" 
+                oninput="seekAudio(this.value)"
+                class="w-full h-1 bg-roseBlush/60 rounded-lg appearance-none cursor-pointer accent-burgundy"
+            >
+        </div>
+
+        <!-- Footer Control Buttons & Volume slider -->
+        <div class="flex items-center justify-between border-t border-roseBlush/10 pt-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAudioMute()" class="text-gray-400 hover:text-burgundy transition-colors">
+                    <i id="mute-icon-node" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+                <input 
+                    id="player-volume" 
+                    type="range" 
+                    min="0" 
+                    max="1" 
+                    step="0.05" 
+                    value="0.8" 
+                    oninput="setAudioVolume(this.value)"
+                    class="w-14 h-1 bg-roseBlush/60 rounded-lg appearance-none cursor-pointer accent-burgundy"
+                >
+            </div>
+
+            <div class="flex items-center gap-1">
+                <div id="playing-wave-bars" class="hidden flex gap-0.5 h-3 items-end mr-1">
+                    <span class="w-0.5 bg-burgundy rounded-full animate-pulse" style="height: 40%; animation-duration: 0.5s"></span>
+                    <span class="w-0.5 bg-burgundy rounded-full animate-pulse" style="height: 100%; animation-duration: 0.7s"></span>
+                    <span class="w-0.5 bg-burgundy rounded-full animate-pulse" style="height: 60%; animation-duration: 0.4s"></span>
+                </div>
+                <span>TOCANDO JUNTO DE VOCÊ</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Dynamic JavaScript Engine -->
+    <script>
+        // System Config default state
+        const DEFAULT_CONFIG = {
+            partnerA: "Você",
+            partnerB: "Meu Amor",
+            startDate: "2024-05-27", // precise 2 year milestone target as of May 27th, 2026
+            songTitle: "Nossa Canção",
+            songArtist: "Dois Anos de Nós",
+            songUrl: "https://docs.google.com/uc?export=download&id=12iVi3wL_rXZM_qvuRC9TgeESBdJsRDjo",
+            letter: "Dizem que o tempo voa quando estamos nos divertindo, mas com você, o tempo parece pausar o suficiente para eu memorizar o seu belo sorriso.\n\nObrigado por dois anos incríveis de paciência, risadas espontâneas e apoio incondicional. Você é minha paz no meio do caos, meu olá favorito e minha despedida mais difícil. Um brinde a todas as memórias doces que já construímos lado a lado, e às infinitas que ainda nos aguardam nesta linda história de amor.",
+            signature: "Para Todo Sempre Seu."
+        };
+
+        // Static Gallery Photos Metadata (can be overridden from localStorage)
+        let PHOTOS_METADATA = [
+
+            { url: "assets/gallery/1.jpeg", title: "27.05.24", desc: "Nossa primeira saida pra comer ", tag: "" },
+            { url: "assets/gallery/2.jpeg", title: "11.09.24", desc: "Formatura da Isa", tag: "" },
+            { url: "assets/gallery/12.jpeg", title: "22.11.24", desc: "Nossa Formatura", tag: "" },
+            { url: "assets/gallery/3.jpeg", title: "25.09.25", desc: "Sua cermonia do jaleco ", tag: "" },
+            { url: "assets/gallery/4.jpeg", title: "15.11.2025", desc: "Casamento da Isa", tag: "" },
+            { url: "assets/gallery/5.jpeg", title: "24.12.25", desc: "Nosso natal Juntos ", tag: "" },
+            { url: "assets/gallery/6.jpeg", title: "24.12.25", desc: "Nosso natal Juntos", tag: "" },
+            { url: "assets/gallery/7.jpeg", title: "03.03.26", desc: "Nossa ida ao Circo", tag: "" },
+            { url: "assets/gallery/8.jpeg", title: "28.03.26", desc: "Louvando e Adorando o Senhor junto com você na conferencia", tag: "" },
+            { url: "assets/gallery/9.jpeg", title: "27.06.24", desc: "No dia do trote kkkkkkk", tag: "" },
+            { url: "assets/gallery/10.jpeg", title: "13.07.24", desc: "", tag: "" }
+        ];
+
+        // Load saved gallery photos from localStorage (if any)
+        try {
+            const savedPhotos = localStorage.getItem("dois_anos_static_photos");
+            if (savedPhotos) {
+                const parsedPhotos = JSON.parse(savedPhotos);
+                if (Array.isArray(parsedPhotos) && parsedPhotos.length) {
+                    PHOTOS_METADATA = parsedPhotos;
+                }
+            }
+        } catch (e) {
+            console.warn("Erro ao carregar fotos salvas:", e);
+        }
+
+        let appState = { ...DEFAULT_CONFIG };
+        let activeLightboxIndex = 0;
+        let isMuted = false;
+        let audioVolume = 0.8;
+
+        // Startup Bootloader
+        window.addEventListener("DOMContentLoaded", () => {
+            // Load persistent configurations
+            const savedConfig = localStorage.getItem("dois_anos_static_config");
+            if (savedConfig) {
+                try {
+                    appState = JSON.parse(savedConfig);
+                } catch(e) {
+                    console.error("Erro parsing local storage fallback", e);
+                }
+            }
+
+            // Sync visual attributes
+            applyLocalStateToUI();
+
+            // Setup Lucide SVG Icons
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+
+            // Start live countdown timer loop tick
+            setInterval(updateCountdownTick, 1000);
+            updateCountdownTick();
+
+            // Load mural notes
+            renderWallNotes();
+
+            // Render gallery (uses local assets/gallery paths by default)
+            try { renderGallery(); } catch (e) { console.warn('renderGallery error', e); }
+
+            // Prepare audio node tracking
+            setupAudioEventListeners();
+
+            // update footer metadata
+            document.getElementById("footer-year").innerText = new Date().getFullYear();
+        });
+
+        // Setup dynamic parameters injection to visual layout
+        function applyLocalStateToUI() {
+            // 1. Title/Author Cover settings labels
+            document.getElementById("couple-info-label").innerText = `❤ ${appState.partnerA} & ${appState.partnerB} — Desde ${new Date(appState.startDate + "T00:00:00").getFullYear()}`;
+            document.getElementById("letter-heading-names").innerText = `${appState.partnerA} & ${appState.partnerB}`;
+            
+            // Format nice printed date phrase
+            const formattedDateStr = new Date(appState.startDate + "T00:00:00").toLocaleDateString("pt-BR", {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById("label-start-date").innerText = `Nossa data especial: ${formattedDateStr}`;
+
+            // 2. Letter Content Paragraph split
+            const letterBox = document.getElementById("letter-content-body");
+            letterBox.innerHTML = "";
+            const paragraphs = appState.letter.split("\n\n").filter(Boolean);
+            paragraphs.forEach((text, i) => {
+                const p = document.createElement("p");
+                p.className = "text-justify indent-4 leading-relaxed font-serif";
+                if (i === 0) {
+                    // Inject a beautiful initial capital letter dropshadow style
+                    p.innerHTML = `<span class="text-4xl sm:text-5xl font-bold font-serif text-burgundy mr-1 float-left leading-[0.8] mt-2 block select-none">${text[0]}</span>${text.slice(1)}`;
+                } else {
+                    p.innerText = text;
+                }
+                letterBox.appendChild(p);
+            });
+
+            // 3. Signature
+            document.getElementById("letter-sig").innerText = appState.signature;
+
+            // 4. Sticky player tracks setup
+            document.getElementById("player-track").innerText = appState.songTitle;
+            document.getElementById("player-artist").innerText = appState.songArtist;
+            
+            // Try loading core MP3 src URL safely
+            const audioNode = document.getElementById("audio-core");
+            if (audioNode.src !== appState.songUrl) {
+                audioNode.src = appState.songUrl;
+                audioNode.load();
+                updateTrackMetadataUI(0, 0);
+            }
+        }
+
+        // LIVE TIMER COUNTDOWN ENGINE
+        function updateCountdownTick() {
+            const now = new Date();
+            const start = new Date(appState.startDate + "T00:00:00");
+            
+            if (isNaN(start.getTime())) return;
+
+            const isFuture = start.getTime() > now.getTime();
+            const minDate = isFuture ? now : start;
+            const maxDate = isFuture ? start : now;
+
+            let years = maxDate.getFullYear() - minDate.getFullYear();
+            let months = maxDate.getMonth() - minDate.getMonth();
+            let days = maxDate.getDate() - minDate.getDate();
+            let hours = maxDate.getHours() - minDate.getHours();
+            let minutes = maxDate.getMinutes() - minDate.getMinutes();
+            let seconds = maxDate.getSeconds() - minDate.getSeconds();
+
+            if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+            }
+            if (minutes < 0) {
+                minutes += 60;
+                hours--;
+            }
+            if (hours < 0) {
+                hours += 24;
+                days--;
+            }
+            if (days < 0) {
+                // subtract date from prior month total days helper
+                const prevMonth = new Date(maxDate.getFullYear(), maxDate.getMonth(), 0);
+                days += prevMonth.getDate();
+                months--;
+            }
+            if (months < 0) {
+                months += 12;
+                years--;
+            }
+
+            // Bind values directly onto the document DOM nodes
+            document.getElementById("cnt-years").innerText = String(years).padStart(2, "0");
+            document.getElementById("cnt-months").innerText = String(months).padStart(2, "0");
+            document.getElementById("cnt-days").innerText = String(days).padStart(2, "0");
+            document.getElementById("cnt-hours").innerText = String(hours).padStart(2, "0");
+            document.getElementById("cnt-minutes").innerText = String(minutes).padStart(2, "0");
+            document.getElementById("cnt-seconds").innerText = String(seconds).padStart(2, "0");
+
+            // Format correct grammatical singular vs plurals labels
+            document.getElementById("lbl-years").innerText = years === 1 ? "Ano" : "Anos";
+            document.getElementById("lbl-months").innerText = months === 1 ? "Mês" : "Meses";
+            document.getElementById("lbl-days").innerText = days === 1 ? "Dia" : "Dias";
+            document.getElementById("lbl-hours").innerText = hours === 1 ? "Hora" : "Horas";
+            document.getElementById("lbl-minutes").innerText = minutes === 1 ? "Minuto" : "Minutos";
+            document.getElementById("lbl-seconds").innerText = seconds === 1 ? "Segundo" : "Segundos";
+        }
+
+        // LIGHTBOX PHOTOS VIEW ENGINE
+        function openLightbox(index) {
+            activeLightboxIndex = index;
+            const photo = PHOTOS_METADATA[index];
+            
+            document.getElementById("lightbox-img").src = photo.url;
+            document.getElementById("lightbox-title").innerText = photo.title;
+            document.getElementById("lightbox-desc").innerText = `"${photo.desc}"`;
+            document.getElementById("lightbox-tag").innerText = photo.tag;
+
+            document.getElementById("lightbox").classList.remove("hidden");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.add("hidden");
+        }
+
+        function navigateLightbox(val, event) {
+            event.stopPropagation();
+            let newIndex = (activeLightboxIndex + val) % PHOTOS_METADATA.length;
+            if (newIndex < 0) newIndex += PHOTOS_METADATA.length;
+            openLightbox(newIndex);
+        }
+
+        // Renders the gallery grid from PHOTOS_METADATA
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            PHOTOS_METADATA.forEach((photo, idx) => {
+                const card = document.createElement("div");
+                card.className = "group bg-cream/60 p-3 rounded-2xl border border-roseBlush/30 cursor-pointer tinted-shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300";
+                card.setAttribute('onclick', `openLightbox(${idx})`);
+
+                card.innerHTML = `\n                    <div class="relative overflow-hidden aspect-[4/3] sm:aspect-square rounded-xl bg-gray-100">\n                        <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.title || '')}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108">\n                        <div class="absolute inset-0 bg-burgundy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">\n                            <span class="p-2.5 bg-white/90 rounded-full text-burgundy shadow flex items-center justify-center"><i data-lucide="zoom-in" class="w-5 h-5"></i></span>\n                        </div>\n                    </div>\n                    <div class="mt-3 px-1 text-left">\n                        <h4 class="font-serif font-bold text-base text-burgundy">${escapeHtml(photo.title || '')}</h4>\n                        <p class="text-xs text-gray-400 mt-0.5">${escapeHtml(photo.tag || '')}</p>\n                    </div>\n                `;
+
+                grid.appendChild(card);
+            });
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        // CLICK-TO-SPAWN FLOATING LTTLE HEARTS COMPONENT
+        function spawnLetterHearts(e) {
+            const container = e.currentTarget;
+            const rect = container.getBoundingClientRect();
+            
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const COLORS = ["#570013", "#800020", "#d4a373", "#ffb3b5"];
+
+            // Spawn 5 hearts floating nicely with staggered random size and angles
+            for (let i = 0; i < 5; i++) {
+                const heartNode = document.createElement("div");
+                heartNode.className = "absolute heart-fly-node pointer-events-none select-none text-current";
+                
+                // Random positionOffset, size, color and rotate angle
+                const size = Math.random() * 14 + 10;
+                const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+                const rot = `${Math.random() * 60 - 30}deg`;
+                const xOffset = Math.random() * 32 - 16;
+                const yOffset = Math.random() * 32 - 16;
+
+                heartNode.style.left = `${x + xOffset}px`;
+                heartNode.style.top = `${y + yOffset}px`;
+                heartNode.style.setProperty("--rot", rot);
+                heartNode.style.color = color;
+                
+                heartNode.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                `;
+
+                container.appendChild(heartNode);
+
+                // Garbage collector clean node once finished
+                setTimeout(() => heartNode.remove(), 1200);
+            }
+        }
+
+        // INTERACTIVE GUESTBOOK WALL NOTES STATE ENGINE
+        function getSavedWallNotes() {
+            const saved = localStorage.getItem("dois_anos_static_wall_notes");
+            if (saved) {
+                try {
+                    return JSON.parse(saved);
+                } catch(e) {
+                    return [];
+                }
+            }
+            // Feed template defaults
+            const defaults = [
+                {
+                    id: "default-note-1",
+                    author: "Seu Amor",
+                    text: "Sabe de uma coisa? Te olhar com carinho me faz perceber que escolher você é a melhor escolha diária que já fiz na vida!",
+                    time: "27/05/2026 às 10:45"
+                },
+                {
+                    id: "default-note-2",
+                    author: "Você",
+                    text: "Mal posso esperar para construir mais 2, 20 ou 100 anos ao seu ladinho... Que sejamos sempre essa dupla cúmplice!",
+                    time: "27/05/2026 às 11:15"
+                }
+            ];
+            localStorage.setItem("dois_anos_static_wall_notes", JSON.stringify(defaults));
+            return defaults;
+        }
+
+        function renderWallNotes() {
+            const notes = getSavedWallNotes();
+            const grid = document.getElementById("wall-notes-grid");
+            const emptyPrompt = document.getElementById("wall-empty-prompt");
+
+            if (notes.length === 0) {
+                grid.innerHTML = "";
+                emptyPrompt.classList.remove("hidden");
+                return;
+            }
+
+            emptyPrompt.classList.add("hidden");
+            grid.innerHTML = "";
+
+            notes.forEach((note) => {
+                const card = document.createElement("div");
+                card.className = "bg-cream/75 p-4 rounded-xl border border-roseBlush/30 tinted-shadow-sm flex flex-col justify-between gap-3 text-left relative group/card transition-all hover:bg-cream hover:border-roseBlush duration-300";
+                
+                card.innerHTML = `
+                    <div>
+                        <p class="text-[10px] font-bold text-roseGold tracking-widest uppercase mb-1">CARTA DO MURAL</p>
+                        <p class="text-sm font-serif font-medium italic text-gray-700 leading-normal">
+                            "${escapeHtml(note.text)}"
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-roseBlush/20 pt-2 text-[9px] text-gray-400 font-bold uppercase tracking-wider">
+                        <span>Escrito por: ${escapeHtml(note.author)}</span>
+                        <div class="flex items-center gap-1">
+                            <span>${note.time}</span>
+                            <button onclick="deleteWallNote('${note.id}')" class="text-gray-300 hover:text-red-600 transition-colors opacity-0 group-hover/card:opacity-100 p-0.5" title="Excluir bilhete">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function addWallNote(e) {
+            e.preventDefault();
+            const authorInput = document.getElementById("wall-author-input");
+            const textInput = document.getElementById("wall-text-input");
+
+            const author = authorInput.value.trim();
+            const text = textInput.value.trim();
+
+            if (!author || !text) return;
+
+            const timeNow = new Date().toLocaleString("pt-BR", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            const newNote = {
+                id: `note-${Date.now()}`,
+                author,
+                text,
+                time: timeNow.replace(",", " às")
+            };
+
+            const current = getSavedWallNotes();
+            const updated = [newNote, ...current];
+            localStorage.setItem("dois_anos_static_wall_notes", JSON.stringify(updated));
+
+            // Clear inputs
+            authorInput.value = "";
+            textInput.value = "";
+
+            renderWallNotes();
+        }
+
+        function deleteWallNote(id) {
+            const current = getSavedWallNotes();
+            const updated = current.filter(note => note.id !== id);
+            localStorage.setItem("dois_anos_static_wall_notes", JSON.stringify(updated));
+            renderWallNotes();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function normalizeSongUrl(url) {
+            const driveMatch = url.match(/(?:drive\.google\.com\/file\/d\/|drive\.google\.com\/open\?id=)([a-zA-Z0-9_-]+)/);
+            if (driveMatch) {
+                return `https://docs.google.com/uc?export=download&id=${driveMatch[1]}`;
+            }
+            return url;
+        }
+
+        // STATIC CONFIG DESIGN MODAL CONTROLLER
+        function openConfigModal() {
+            // Populate inputs with current appState values
+            document.getElementById("cfg-partnerA").value = appState.partnerA;
+            document.getElementById("cfg-partnerB").value = appState.partnerB;
+            document.getElementById("cfg-startDate").value = appState.startDate;
+            document.getElementById("cfg-songTitle").value = appState.songTitle;
+            document.getElementById("cfg-songArtist").value = appState.songArtist;
+            document.getElementById("cfg-songUrl").value = appState.songUrl;
+            document.getElementById("cfg-letter").value = appState.letter;
+            document.getElementById("cfg-signature").value = appState.signature;
+            // Populate gallery JSON editor
+            const photosEditor = document.getElementById("cfg-photos");
+            if (photosEditor) photosEditor.value = JSON.stringify(PHOTOS_METADATA, null, 2);
+
+            document.getElementById("config-modal").classList.remove("hidden");
+        }
+
+        function closeConfigModal() {
+            document.getElementById("config-modal").classList.add("hidden");
+        }
+
+        function saveNewSettings(e) {
+            e.preventDefault();
+
+            appState.partnerA = document.getElementById("cfg-partnerA").value.trim();
+            appState.partnerB = document.getElementById("cfg-partnerB").value.trim();
+            appState.startDate = document.getElementById("cfg-startDate").value.trim();
+            appState.songTitle = document.getElementById("cfg-songTitle").value.trim();
+            appState.songArtist = document.getElementById("cfg-songArtist").value.trim();
+            appState.songUrl = normalizeSongUrl(document.getElementById("cfg-songUrl").value.trim());
+            appState.letter = document.getElementById("cfg-letter").value;
+            appState.signature = document.getElementById("cfg-signature").value.trim();
+
+            localStorage.setItem("dois_anos_static_config", JSON.stringify(appState));
+
+            applyLocalStateToUI();
+            updateCountdownTick();
+            closeConfigModal();
+        }
+
+        function resetDefaultSettings() {
+            if (confirm("Deseja realmente restaurar as configurações originais padrão de 2 Anos?")) {
+                appState = { ...DEFAULT_CONFIG };
+                localStorage.setItem("dois_anos_static_config", JSON.stringify(appState));
+                applyLocalStateToUI();
+                updateCountdownTick();
+                closeConfigModal();
+            }
+        }
+
+        // FULLY-FEATURED MUSIC PLAYER ENGINE
+        const playerState = {
+            isPlaying: false,
+            duration: 0,
+            currentTime: 0
+        };
+
+        function setupAudioEventListeners() {
+            const audio = document.getElementById("audio-core");
+            const playBtn = document.getElementById("player-play-btn");
+            const seek = document.getElementById("player-seek");
+
+            audio.addEventListener("timeupdate", () => {
+                playerState.currentTime = audio.currentTime;
+                updateSeekBarUI();
+            });
+
+            audio.addEventListener("loadedmetadata", () => {
+                playerState.duration = audio.duration || 0;
+                updateTrackMetadataUI(audio.currentTime, audio.duration);
+            });
+
+            audio.addEventListener("ended", () => {
+                playerState.isPlaying = false;
+                audio.currentTime = 0;
+                syncPlayerButtonsUIState();
+            });
+        }
+
+        function syncPlayerButtonsUIState() {
+            const disc = document.getElementById("player-disc");
+            const bars = document.getElementById("playing-wave-bars");
+            const playBtn = document.getElementById("player-play-btn");
+
+            if (playerState.isPlaying) {
+                disc.classList.add("animate-spin");
+                disc.style.animationDuration = "7s";
+                bars.classList.remove("hidden");
+                // Switch icon to Pause
+                playBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-white"></i>`;
+            } else {
+                disc.classList.remove("animate-spin");
+                bars.classList.add("hidden");
+                // Switch icon to Play
+                playBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-white translate-x-0.5"></i>`;
+            }
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById("audio-core");
+
+            if (playerState.isPlaying) {
+                audio.pause();
+                playerState.isPlaying = false;
+                syncPlayerButtonsUIState();
+            } else {
+                audio.play()
+                    .then(() => {
+                        playerState.isPlaying = true;
+                        syncPlayerButtonsUIState();
+                    })
+                    .catch((err) => {
+                        console.warn("Autoplay was blocked by browser permissions, click play directly.", err);
+                        alert("Música iniciada! Para reproduzir o áudio de fundo, o navegador requer uma interação com a tela.");
+                    });
+            }
+        }
+
+        function updateTrackMetadataUI(current, durationValue) {
+            document.getElementById("player-time-current").innerText = formatTimeDuration(current);
+            document.getElementById("player-time-total").innerText = formatTimeDuration(durationValue);
+            
+            const seek = document.getElementById("player-seek");
+            seek.max = durationValue || 100;
+            seek.value = current;
+        }
+
+        function updateSeekBarUI() {
+            const current = playerState.currentTime;
+            document.getElementById("player-time-current").innerText = formatTimeDuration(current);
+            
+            const seek = document.getElementById("player-seek");
+            seek.value = current;
+
+            // Fill active gradient color
+            const ratio = (current / (playerState.duration || 1)) * 100;
+            seek.style.background = `linear-gradient(to right, #570013 0%, #570013 ${ratio}%, rgba(250, 225, 221, 0.6) ${ratio}%, rgba(250, 225, 221, 0.6) 100%)`;
+        }
+
+        function seekAudio(val) {
+            const audio = document.getElementById("audio-core");
+            audio.currentTime = parseFloat(val);
+            playerState.currentTime = parseFloat(val);
+            updateSeekBarUI();
+        }
+
+        function setAudioVolume(val) {
+            const audio = document.getElementById("audio-core");
+            audioVolume = parseFloat(val);
+            
+            if (!isMuted) {
+                audio.volume = audioVolume;
+            }
+
+            const muteIcon = document.getElementById("mute-icon-node");
+            if (audioVolume === 0) {
+                muteIcon.setAttribute("data-lucide", "volume-x");
+            } else if (audioVolume < 0.4) {
+                muteIcon.setAttribute("data-lucide", "volume-1");
+            } else {
+                muteIcon.setAttribute("data-lucide", "volume-2");
+            }
+
+            // fill track slider gradient color
+            const volSeek = document.getElementById("player-volume");
+            const ratio = (isMuted ? 0 : audioVolume) * 100;
+            volSeek.style.background = `linear-gradient(to right, #570013 0%, #570013 ${ratio}%, rgba(250, 225, 221, 0.6) ${ratio}%, rgba(250, 225, 221, 0.6) 100%)`;
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function toggleAudioMute() {
+            const audio = document.getElementById("audio-core");
+            const muteIcon = document.getElementById("mute-icon-node");
+            isMuted = !isMuted;
+
+            if (isMuted) {
+                audio.volume = 0;
+                muteIcon.setAttribute("data-lucide", "volume-x");
+                document.getElementById("player-volume").value = 0;
+            } else {
+                audio.volume = audioVolume;
+                document.getElementById("player-volume").value = audioVolume;
+                setAudioVolume(audioVolume);
+            }
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function formatTimeDuration(seconds) {
+            if (isNaN(seconds) || seconds === Infinity) return "00:00";
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+        }
+    </script>
+</body>
+</html>

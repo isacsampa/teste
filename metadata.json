@@ -1,0 +1,6 @@
+{
+  "name": "Dois Anos de Nós",
+  "description": "Website romântico de celebração de 2 anos de aniversário com contador de tempo decorrido, linha do tempo interativa e galeria de fotos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
